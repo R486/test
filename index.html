@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>NFC UID Reader</title>
+  <style>
+    :root { font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, sans-serif; color-scheme: light dark; }
+    body { margin: 0; padding: 16px; background: #0f172a; color: #e5e7eb; }
+    .app { max-width: 680px; margin: 0 auto; }
+    h1 { margin: 0 0 12px; font-size: 1.6rem; }
+    .card { background: #111827; border-radius: 16px; padding: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.35); border: 1px solid #1f2937; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+    button {
+      padding: 12px 16px; border-radius: 12px; border: 1px solid #374151; background: #1f2937; color: #f9fafb;
+      cursor: pointer; font-weight: 600;
+    }
+    button.primary { background: #2563eb; border-color: #1d4ed8; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    .field { display: grid; gap: 4px; margin: 8px 0; }
+    .label { font-size: .9rem; color: #9ca3af; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .uid { font-size: 1.1rem; word-break: break-all; background: #0b1220; padding: 10px; border-radius: 10px; border: 1px solid #1f2a3c; }
+    .status { margin-top: 8px; color: #93c5fd; }
+    .log { background: #0b1220; border: 1px solid #1f2a3c; border-radius: 10px; padding: 10px; max-height: 200px; overflow: auto; }
+    .tips { color: #a7f3d0; font-size: .95rem; }
+    .footer { margin-top: 16px; font-size: .85rem; color: #9ca3af; }
+    a { color: #93c5fd; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <h1>NFC UID Reader (Web)</h1>
+    <div class="card">
+      <div class="row">
+        <button id="btnStart" class="primary">Avvia scansione</button>
+        <button id="btnStop">Stop</button>
+        <button id="btnCopy" title="Copia UID negli appunti">Copia UID</button>
+      </div>
+
+      <div class="field">
+        <div class="label">Stato</div>
+        <div id="status" class="status">Inattivo.</div>
+      </div>
+
+      <div class="field">
+        <div class="label">UID (serialNumber)</div>
+        <div id="uid" class="uid mono">—</div>
+      </div>
+
+      <div class="field">
+        <div class="label">NDEF (se presente)</div>
+        <div id="ndef" class="log mono">—</div>
+      </div>
+
+      <div class="tips">
+        Suggerimenti:
+        <ul>
+          <li>Tieni il TAG vicino al retro del telefono.</li>
+          <li>Alcuni TAG non NDEF potrebbero non attivare l’evento di lettura.</li>
+          <li>Usa HTTPS e Chrome per Android.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer">
+      PWA: puoi <b>Aggiungere alla schermata Home</b> dal menu ⋮ in Chrome.<br/>
+      <small>© 2025 — Esempio didattico</small>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
